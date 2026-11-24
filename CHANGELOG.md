@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.10.0 — 2026-11-24
+
+- **Rename a device.** *Mobile connect* has a pencil button next to *New QR
+  code*: it asks for the new name and renames the device's API token
+  (`ZbxView · <name>`). The phone stays signed in. A new code still waiting for
+  that device follows the new name, so the repair finishes as before. An empty
+  name is refused. `tools/check_create.php` checks it against a live Zabbix.
+
 ## 1.9.0 — 2026-11-13
 
 - **Custom HTTP headers in the code.** *Mobile configuration* has a fifth

@@ -27,6 +27,10 @@ foreach ($data['devices'] as $d) {
 			(new CDiv(Lang::t('paired_since', 'Paired').' '.$d['created_text']))->addClass('zvc-dev-meta'),
 			(new CDiv(Lang::t('last_used_short', 'Last used').' '.$d['lastaccess_text']))->addClass('zvc-dev-meta')
 		]))->addClass('zvc-grow'),
+		(new CSimpleButton(Ui::icon('edit')))
+			->addClass('zvc-btn')->addClass('zvc-btn-alt')->addClass('zvc-btn-sm')->addClass('zvc-btn-icon')
+			->addClass('js-rename')->setAttribute('title', Lang::t('rename_device', 'Rename device'))
+			->setAttribute('data-tokenid', $d['tokenid'])->setAttribute('data-name', $d['name']),
 		(new CSimpleButton([Ui::icon('refresh'), Lang::t('new_code', 'New QR code')]))
 			->addClass('zvc-btn')->addClass('zvc-btn-alt')->addClass('zvc-btn-sm')->addClass('js-repair')
 			->setAttribute('data-tokenid', $d['tokenid'])->setAttribute('data-name', $d['name']),
@@ -145,6 +149,7 @@ $right = (new CDiv([
 			->setAttribute('data-t', json_encode([
 				'repair' => Lang::t('repair_confirm_device',
 					'New code for "{name}"? That phone keeps working until it scans the new code; other devices are not affected.'),
+				'rename' => Lang::t('rename_prompt', 'New name for "{name}":'),
 				'remove' => Lang::t('remove_confirm',
 					'Remove "{name}"? That phone loses access; other devices are not affected.'),
 				'wait' => Lang::t('wait', 'Creating the code…'),

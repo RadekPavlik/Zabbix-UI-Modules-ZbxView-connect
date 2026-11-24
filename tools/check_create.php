@@ -166,6 +166,21 @@ try {
 		&& Pairing::token($me['userid'], $r['tokenid'])['name'] === Pairing::TOKEN_PREFIX.Pairing::DEVICE_SEPARATOR.$tag,
 		'repair used: that device has the new token under its name, the old token is gone, the other device is untouched');
 
+	// Rename: a waiting repair code follows the device's new name.
+	$wait = $run(['mode' => 'repair', 'tokenid' => $second['tokenid']]);
+	$r = $run(['mode' => 'rename', 'tokenid' => $second['tokenid'], 'device' => '  '.$tag.'  renamed ~ ']);
+	$d = $mine();
+	$t = Pairing::token($me['userid'], $wait['tokenid']);
+	$ok(($r['renamed'] ?? false) && ($r['device'] ?? '') === $tag.' renamed'
+		&& in_array($tag.' renamed', array_column($d, 'name'), true) && in_array($second['tokenid'], array_column($d, 'tokenid'), true)
+		&& $t !== null && Pairing::repairOf($t) === $tag.' renamed',
+		'rename: the device and its waiting code carry the new name (spaces and the ~ mark trimmed)');
+	$run(['mode' => 'discard', 'tokenid' => $wait['tokenid']]);
+	$r = $run(['mode' => 'rename', 'tokenid' => $second['tokenid'], 'device' => ' ~ ']);
+	$ok(isset($r['error']) && in_array($tag.' renamed', array_column($mine(), 'name'), true), 'rename to an empty name is refused, the name stays');
+	$r = $run(['mode' => 'rename', 'tokenid' => '1', 'device' => 'x']);
+	$ok(isset($r['error']), 'rename of a token that is not one of the user\'s devices is refused');
+
 	$r = $run(['mode' => 'remove', 'tokenid' => $second['tokenid']]);
 	$d = $mine();
 	$ok(($r['removed'] ?? false) && count($d) === 1 && $d[0]['name'] === $tag, 'remove: only that device is gone');

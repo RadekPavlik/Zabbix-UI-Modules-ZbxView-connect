@@ -155,3 +155,6 @@ s_hdr_sub: 'Lietotne tās sūta ar katru pieprasījumu serverim - vārtejai pirm
 s_hdr_label: 'Viena “Nosaukums: vērtība” rindā'
 s_hdr_hint: 'Vērtības tiek nodotas kodā tāpat kā API marķieris. Authorization, Content-Type un Host iestata lietotne, tos izmantot nevar. Nepieciešama lietotne 0.66.0 vai jaunāka.'
 s_hdr_short: 'Pielāgotas HTTP galvenes'
+rename_device: 'Pārdēvēt ierīci'
+rename_prompt: 'Jauns nosaukums ierīcei “{name}”:'
+err_rename_empty: 'Ievadiet ierīces nosaukumu.'

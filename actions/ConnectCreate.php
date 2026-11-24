@@ -30,6 +30,9 @@ use Modules\ZbxViewConnect\Includes\Pairing;
  * mode=discard  drops a code (`tokenid`) nobody has used yet (the page hid
  *               it); a token a phone already uses is left alone.
  * mode=remove   forgets one device (`tokenid`): its token is deleted.
+ * mode=rename   gives one device (`tokenid`) a new name (`device`): its token
+ *               is renamed, and so is a new code still waiting for that
+ *               device, so the repair still finds it.
  */
 class ConnectCreate extends CController {
 
@@ -40,7 +43,7 @@ class ConnectCreate extends CController {
 
 	protected function checkInput(): bool {
 		$ret = $this->validateInput([
-			'mode' => 'required|in first,add,repair,remove,status,discard',
+			'mode' => 'required|in first,add,repair,remove,rename,status,discard',
 			'device' => 'string',
 			'tokenid' => 'id'
 		]);
@@ -97,7 +100,7 @@ class ConnectCreate extends CController {
 		$devices = Pairing::devices($userid, $legacy);
 		$device = null;
 
-		if ($mode === 'repair' || $mode === 'remove') {
+		if ($mode === 'repair' || $mode === 'remove' || $mode === 'rename') {
 			// Only the user's own, paired devices.
 			foreach ($devices as $d) {
 				if ($d['tokenid'] === $tokenid) {
@@ -110,6 +113,34 @@ class ConnectCreate extends CController {
 
 				return;
 			}
+		}
+
+		if ($mode === 'rename') {
+			// The repair mark at the end of a name is ours, not the user's.
+			$new = rtrim(trim(preg_replace('/\s+/', ' ', (string) $this->getInput('device', ''))), '~ ');
+
+			if ($new === '') {
+				$this->respond(['error' => Lang::t('err_rename_empty', 'Enter the device name.')]);
+
+				return;
+			}
+
+			if ($new !== $device['name']) {
+				// A new code still waiting for this device follows the new name.
+				foreach (Pairing::tokens($userid) as $token) {
+					if ((string) $token['tokenid'] !== $device['tokenid']
+							&& Pairing::repairOf($token) === $device['name']) {
+						API::Token()->update(['tokenid' => $token['tokenid'],
+							'name' => Pairing::tokenName($userid, $new, Pairing::REPAIR_MARK)]);
+					}
+				}
+
+				API::Token()->update(['tokenid' => $device['tokenid'], 'name' => Pairing::tokenName($userid, $new)]);
+			}
+
+			$this->respond(['renamed' => true, 'device' => $new]);
+
+			return;
 		}
 
 		if ($mode === 'remove') {

@@ -159,7 +159,7 @@
 			}).then((r) => r.json());
 		}
 
-		const buttons = () => Array.from(document.querySelectorAll('.js-repair, .js-remove, #zvc-add'));
+		const buttons = () => Array.from(document.querySelectorAll('.js-repair, .js-remove, .js-rename, #zvc-add'));
 		const busy = (on) => buttons().forEach((b) => {
 			b.disabled = on;
 		});
@@ -213,6 +213,24 @@
 			}
 			busy(true);
 			call({mode: 'remove', tokenid: b.dataset.tokenid})
+				.then((r) => {
+					if (r.error !== undefined) {
+						say(r.error, true);
+						return;
+					}
+					location.reload();
+				})
+				.catch((e) => say(String(e), true))
+				.finally(() => busy(false));
+		}));
+
+		document.querySelectorAll('.js-rename').forEach((b) => b.addEventListener('click', () => {
+			const name = window.prompt(T.rename.replace('{name}', b.dataset.name), b.dataset.name);
+			if (name === null || name.trim() === '' || name.trim() === b.dataset.name) {
+				return;
+			}
+			busy(true);
+			call({mode: 'rename', tokenid: b.dataset.tokenid, device: name})
 				.then((r) => {
 					if (r.error !== undefined) {
 						say(r.error, true);

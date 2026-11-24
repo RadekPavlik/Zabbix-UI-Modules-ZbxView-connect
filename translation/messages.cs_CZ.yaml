@@ -155,3 +155,6 @@ s_hdr_sub: 'Aplikace je posílá s každým požadavkem na server - pro bránu p
 s_hdr_label: 'Jedna „Název: hodnota“ na řádek'
 s_hdr_hint: 'Hodnoty jdou v kódu stejně jako API token. Authorization, Content-Type a Host nastavuje aplikace a použít nejdou. Vyžaduje aplikaci 0.66.0 nebo novější.'
 s_hdr_short: 'Vlastní HTTP hlavičky'
+rename_device: 'Přejmenovat zařízení'
+rename_prompt: 'Nový název pro „{name}“:'
+err_rename_empty: 'Zadejte název zařízení.'

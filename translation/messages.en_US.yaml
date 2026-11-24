@@ -155,3 +155,6 @@ s_hdr_sub: 'Sent by the app with every request to the server - for a gateway in 
 s_hdr_label: 'One "Name: value" per line'
 s_hdr_hint: 'Values travel in the code like the API token. Authorization, Content-Type and Host are set by the app and cannot be used. Needs app 0.66.0 or later.'
 s_hdr_short: 'Custom HTTP headers'
+rename_device: 'Rename device'
+rename_prompt: 'New name for “{name}”:'
+err_rename_empty: 'Enter the device name.'
