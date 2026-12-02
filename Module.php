@@ -55,7 +55,7 @@ class Module extends CModule {
 		$assets = parent::getAssets();
 
 		// Only on its own pages: the QR library has no business on every screen.
-		$action = APP::Component()->router->getAction();
+		$action = self::currentAction();
 
 		if ($action === 'zbxview.connect.settings') {
 			$assets['js'][] = 'qrcode.js?v='.self::VERSION;
@@ -70,5 +70,23 @@ class Module extends CModule {
 		}
 
 		return $assets;
+	}
+
+	/**
+	 * Zabbix 8.0 no longer registers the router as a component (asking for it
+	 * throws on every page), it exposes CRouter::getInstance() instead; 7.x
+	 * only has the component.
+	 */
+	private static function currentAction(): ?string {
+		try {
+			if (method_exists('CRouter', 'getInstance')) {
+				return \CRouter::getInstance()->getAction();
+			}
+
+			return APP::Component()->router->getAction();
+		}
+		catch (\Throwable $e) {
+			return null;
+		}
 	}
 }

@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.10.1 — 2026-12-02
+
+- **Zabbix 8.0: the frontend no longer breaks.** The module asked for the
+  `router` component to load its scripts only on its own pages; Zabbix 8.0 does
+  not register that component, so every page threw "Component router is not
+  registered" (the sign-in page answered 500 and a signed-in user saw "You are
+  not logged in"). The action now comes from `CRouter::getInstance()`, with the
+  component kept as the 7.x fallback.
+
 ## 1.10.0 — 2026-11-24
 
 - **Rename a device.** *Mobile connect* has a pencil button next to *New QR
