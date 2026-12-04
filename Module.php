@@ -1,5 +1,14 @@
 <?php declare(strict_types = 0);
 
+/*
+** ZbxView connect - Zabbix frontend module
+** Copyright (C) 2026 Radek Pavlík
+**
+** This program is free software: you can redistribute it and/or modify it under
+** the terms of the GNU Affero General Public License as published by the Free
+** Software Foundation, version 3 of the License. See LICENSE.
+**/
+
 namespace Modules\ZbxViewConnect;
 
 use APP;
