@@ -126,3 +126,18 @@ pairing flow against a live Zabbix (as the token's user): first pairing,
 reload, pair again; checks the links and the certificate pin, then deletes
 the tokens it made. `tools/render_page.php [lang]` renders the page body
 for a look outside a logged-in browser.
+
+## License
+
+Copyright (C) 2026 Radek Pavlík.
+
+This module runs inside the Zabbix frontend and builds on its classes, so it is
+licensed like Zabbix itself: **GNU Affero General Public License v3** (see
+[LICENSE](LICENSE)). You may use, modify and share it under the AGPL terms.
+
+The ZbxView mobile app this module connects to is a separate, proprietary
+product (© Radek Pavlík, all rights reserved) - it talks to Zabbix only through
+the public API and is not covered by this license.
+
+"Zabbix" is a trademark of Zabbix SIA; this module is not affiliated with or
+endorsed by Zabbix SIA.
